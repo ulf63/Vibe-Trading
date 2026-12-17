@@ -525,6 +525,7 @@
     "shannon": "持仓诊断（香农）"
   },
   "app": {
+    "documentTitle": "Vibe-Trading — 与你的专业金融智能体团队一起 vibe trading",
     "version": "v0.1.20"
   },
   "navigation": {

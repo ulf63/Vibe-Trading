@@ -19,6 +19,7 @@ export const SUPPORTED_LANGUAGES = [
   { code: "pt-BR", label: "Português (Brasil)", dir: "ltr" as const },
   { code: "id", label: "Bahasa Indonesia", dir: "ltr" as const },
   { code: "tr", label: "Türkçe", dir: "ltr" as const },
+  { code: "sv", label: "Svenska", dir: "ltr" as const },
 ] as const;
 
 export type SupportedLanguageCode = (typeof SUPPORTED_LANGUAGES)[number]["code"];
@@ -35,6 +36,7 @@ const localeLoaders = {
   "pt-BR": () => import("./locales/pt-BR.json"),
   id: () => import("./locales/id.json"),
   tr: () => import("./locales/tr.json"),
+  sv: () => import("./locales/sv.json"),
 } satisfies Record<LazyLanguageCode, () => Promise<{ default: typeof en }>>;
 
 const LANGUAGE_STORAGE_KEY = "i18nextLng";
@@ -91,11 +93,19 @@ export function applyDocumentDirection(code: string): void {
   document.documentElement.setAttribute("lang", code);
 }
 
+// The browser tab title follows the active language. A lazy locale re-fires
+// "languageChanged" once its bundle is added, which replaces the English fallback.
+function applyDocumentTitle(): void {
+  if (typeof document === "undefined") return;
+  document.title = i18n.t("app.documentTitle");
+}
+
 // Keep the <html dir/lang> attributes in sync with the active language and
 // lazily register non-English resources. English remains available as the
 // fallback while a requested locale is loading, so the UI never renders keys.
 i18n.on("languageChanged", (lng) => {
   applyDocumentDirection(lng);
+  applyDocumentTitle();
 
   const lazyLanguage = getLazyLanguage(lng);
   if (!lazyLanguage) {
@@ -166,6 +176,7 @@ i18n
 applyDocumentDirection(i18n.language || "en");
 i18n.on("initialized", () => {
   if (i18n.language) applyDocumentDirection(i18n.language);
+  applyDocumentTitle();
 });
 
 export default i18n;

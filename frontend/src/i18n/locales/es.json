@@ -525,6 +525,7 @@
     "shannon": "Diagnóstico de cartera (Shannon)"
   },
   "app": {
+    "documentTitle": "Vibe-Trading — vibe trading con tu equipo profesional de agentes financieros",
     "version": "v0.1.20"
   },
   "charts": {

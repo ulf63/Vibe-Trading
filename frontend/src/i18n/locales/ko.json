@@ -525,6 +525,7 @@
     "shannon": "포트폴리오 진단 (Shannon)"
   },
   "app": {
+    "documentTitle": "Vibe-Trading — 전문 금융 에이전트 팀과 함께하는 vibe trading",
     "version": "v0.1.20"
   },
   "navigation": {

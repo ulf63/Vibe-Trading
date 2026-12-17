@@ -525,6 +525,7 @@
     "shannon": "Portfoliodiagnose (Shannon)"
   },
   "app": {
+    "documentTitle": "Vibe-Trading — Vibe Trading mit deinem professionellen Team aus Finanz-Agenten",
     "version": "v0.1.20"
   },
   "charts": {

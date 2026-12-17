@@ -525,6 +525,7 @@
     "shannon": "تشخيص المحفظة (Shannon)"
   },
   "app": {
+    "documentTitle": "Vibe-Trading — تداول vibe مع فريقك المحترف من الوكلاء الماليين",
     "version": "v0.1.20"
   },
   "navigation": {

@@ -525,6 +525,7 @@
     "shannon": "ارزیابی سبد سهام (Shannon)"
   },
   "app": {
+    "documentTitle": "Vibe-Trading — معامله vibe با تیم حرفه‌ای عامل‌های مالی شما",
     "version": "v0.1.20"
   },
   "charts": {
