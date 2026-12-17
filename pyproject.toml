@@ -144,7 +144,7 @@ include = ["src*", "backtest*", "cli*", "evals.harness", "vibe_trading*"]
 
 [project.optional-dependencies]
 ibkr = [
-    "ib_async>=2.0",
+    "ib_async>=2.0,<3",  # 3.x returns Decimal positions and breaks parallel connects
 ]
 longbridge = [
     "longbridge>=0.2.5",
